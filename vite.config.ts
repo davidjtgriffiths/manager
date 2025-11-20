@@ -12,9 +12,10 @@ export default defineConfig({
             refresh: true,
         }),
         tailwindcss(),
-        wayfinder({
-            formVariants: true,
-        }),
+        // Load Wayfinder only in development
+        process.env.NODE_ENV !== 'production'
+            ? wayfinder({ formVariants: true })
+            : null,
         vue({
             template: {
                 transformAssetUrls: {
